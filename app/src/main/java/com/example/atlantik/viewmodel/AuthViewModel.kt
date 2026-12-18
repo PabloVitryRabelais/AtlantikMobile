@@ -1,5 +1,7 @@
 package com.example.atlantik.viewmodel
 
+import android.util.Log
+
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -34,6 +36,9 @@ class AuthViewModel() : ViewModel() {
     var estConnecte by mutableStateOf(false)
         private set
 
+    var estEnChargement by mutableStateOf(false)
+        private set
+
     var messageErreur by mutableStateOf<String?>(null)
         private set
 
@@ -45,6 +50,8 @@ class AuthViewModel() : ViewModel() {
 
     fun seConnecter(mel: String, mdp: String) {
         viewModelScope.launch {
+            estEnChargement = true
+            messageErreur = null
             try {
                 val reponse: LoginResponse = client.post("http://10.0.2.2:8080/connexion") {
                     contentType(ContentType.Application.Json)
@@ -62,8 +69,11 @@ class AuthViewModel() : ViewModel() {
                     messageErreur = reponse.message
                 }
             } catch(e: Exception) {
+                Log.e("AuthViewModel", "Échec de la requête de connexion", e)
                 estConnecte = false
-                messageErreur = "Erreur de connexion au serveur"
+                messageErreur = e.toString()
+            } finally {
+                estEnChargement = false
             }
         }
     }

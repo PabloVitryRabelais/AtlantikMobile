@@ -8,7 +8,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun EcranAccueil(versListe: () -> Unit, versAjout: () -> Unit) {
+fun EcranAccueil(
+    versListe: () -> Unit,
+) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.Center,
@@ -18,10 +20,6 @@ fun EcranAccueil(versListe: () -> Unit, versAjout: () -> Unit) {
         Spacer(modifier = Modifier.height(24.dp))
         Button(onClick = versListe, modifier = Modifier.fillMaxWidth()) {
             Text(text = "Voir la liste des reservations")
-        }
-        Spacer(modifier = Modifier.height(12.dp))
-        Button(onClick = versAjout, modifier = Modifier.fillMaxWidth()) {
-            Text(text = "Ajouter un produit")
         }
     }
 }
